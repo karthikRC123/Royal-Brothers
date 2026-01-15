@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  playwright-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: royalbrothers-playwright
+    environment:
+      - DISPLAY=:99
+    volumes:
+      - ./target:/app/target
+      - ./screenshots:/app/screenshots
+    shm_size: '2gb'
+    networks:
+      - test-network
+
+networks:
+  test-network:
+    driver: bridge
